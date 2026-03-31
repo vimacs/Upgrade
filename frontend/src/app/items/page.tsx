@@ -37,7 +37,7 @@ export default function ItemsPage() {
   const [search, setSearch] = useState("");
   const [filterCompleted, setFilterCompleted] = useState<string>("");
   const [sort, setSort] = useState("-created_at");
-  const searchTimeout = useRef<ReturnType<typeof setTimeout>>();
+  const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const buildQuery = useCallback(
     (p: number) => {
@@ -85,7 +85,9 @@ export default function ItemsPage() {
   // Debounced search
   function handleSearchChange(value: string) {
     setSearch(value);
-    clearTimeout(searchTimeout.current);
+    if (searchTimeout.current) {
+      clearTimeout(searchTimeout.current);
+    }
     searchTimeout.current = setTimeout(() => fetchItems(1), 300);
   }
 
