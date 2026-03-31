@@ -6,11 +6,11 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 use uuid::Uuid;
 
+use crate::AppState;
 use crate::auth::AuthUser;
 use crate::errors::AppError;
 use crate::pagination::{PaginatedResponse, PaginationParams};
 use crate::ws;
-use crate::AppState;
 
 // ── DTOs ────────────────────────────────────────────────────────────
 

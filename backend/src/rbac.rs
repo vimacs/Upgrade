@@ -2,9 +2,9 @@ use axum::extract::{FromRequestParts, State};
 use axum::http::request::Parts;
 use uuid::Uuid;
 
+use crate::AppState;
 use crate::auth;
 use crate::errors::AppError;
-use crate::AppState;
 
 /// User roles matching the DB enum.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]

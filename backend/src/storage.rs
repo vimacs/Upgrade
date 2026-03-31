@@ -1,6 +1,6 @@
+use s3::Bucket;
 use s3::creds::Credentials;
 use s3::region::Region;
-use s3::Bucket;
 
 use crate::config::Config;
 

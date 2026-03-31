@@ -11,11 +11,9 @@ impl TestContext {
     pub async fn new() -> Self {
         dotenvy::dotenv().ok();
 
-        let database_url =
-            std::env::var("TEST_DATABASE_URL").unwrap_or_else(|_| {
-                std::env::var("DATABASE_URL")
-                    .expect("DATABASE_URL or TEST_DATABASE_URL must be set")
-            });
+        let database_url = std::env::var("TEST_DATABASE_URL").unwrap_or_else(|_| {
+            std::env::var("DATABASE_URL").expect("DATABASE_URL or TEST_DATABASE_URL must be set")
+        });
         let redis_url = std::env::var("REDIS_URL").unwrap_or("redis://127.0.0.1:6379".into());
         let jwt_secret = "test-secret".to_string();
 
@@ -85,9 +83,12 @@ impl TestContext {
         let addr = listener.local_addr().unwrap();
 
         tokio::spawn(async move {
-            axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>())
-                .await
-                .unwrap();
+            axum::serve(
+                listener,
+                app.into_make_service_with_connect_info::<SocketAddr>(),
+            )
+            .await
+            .unwrap();
         });
 
         Self {

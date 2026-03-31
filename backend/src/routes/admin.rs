@@ -5,10 +5,10 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 use uuid::Uuid;
 
+use crate::AppState;
 use crate::errors::AppError;
 use crate::pagination::{PaginatedResponse, PaginationParams};
 use crate::rbac::RequireAdmin;
-use crate::AppState;
 
 #[derive(Serialize, ToSchema)]
 pub struct AdminUserDto {
@@ -95,7 +95,8 @@ pub async fn update_user_role(
 }
 
 pub fn router() -> Router<AppState> {
-    Router::new()
-        .route("/admin/users", get(list_users))
-        .route("/admin/users/{id}/role", axum::routing::put(update_user_role))
+    Router::new().route("/admin/users", get(list_users)).route(
+        "/admin/users/{id}/role",
+        axum::routing::put(update_user_role),
+    )
 }

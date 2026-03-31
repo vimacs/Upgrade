@@ -5,8 +5,8 @@ use futures::{SinkExt, StreamExt};
 use std::sync::Arc;
 use tokio::sync::broadcast;
 
-use crate::auth;
 use crate::AppState;
+use crate::auth;
 
 /// Event broadcast to all connected WebSocket clients.
 #[derive(Clone, Debug, serde::Serialize)]

@@ -7,9 +7,9 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 use uuid::Uuid;
 
+use crate::AppState;
 use crate::auth::{self, AuthUser};
 use crate::errors::AppError;
-use crate::AppState;
 
 // ── DTOs ────────────────────────────────────────────────────────────
 

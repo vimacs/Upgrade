@@ -1,8 +1,8 @@
 use std::net::SocketAddr;
 use std::sync::Arc;
 
-use axum::routing::get;
 use axum::Router;
+use axum::routing::get;
 use tower_http::cors::CorsLayer;
 use tower_http::trace::TraceLayer;
 use tracing_subscriber::EnvFilter;
@@ -41,10 +41,10 @@ pub fn build_app(
     metrics_handle: metrics_exporter_prometheus::PrometheusHandle,
 ) -> Router {
     Router::new()
-        .merge(
-            SwaggerUi::new("/swagger-ui")
-                .url("/api-docs/openapi.json", openapi::ApiDoc::openapi()),
-        )
+        .merge(SwaggerUi::new("/swagger-ui").url(
+            "/api-docs/openapi.json",
+            openapi::ApiDoc::openapi(),
+        ))
         .nest("/api", routes::router())
         .route("/api/ws", get(ws::ws_handler))
         .route(
@@ -95,7 +95,11 @@ pub async fn run() -> anyhow::Result<()> {
     tracing::info!("Swagger UI at http://{addr}/swagger-ui/");
 
     let listener = tokio::net::TcpListener::bind(addr).await?;
-    axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>()).await?;
+    axum::serve(
+        listener,
+        app.into_make_service_with_connect_info::<SocketAddr>(),
+    )
+    .await?;
 
     Ok(())
 }

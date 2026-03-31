@@ -6,9 +6,9 @@ use serde::Serialize;
 use utoipa::ToSchema;
 use uuid::Uuid;
 
+use crate::AppState;
 use crate::auth::AuthUser;
 use crate::errors::AppError;
-use crate::AppState;
 
 const MAX_FILE_SIZE: usize = 10 * 1024 * 1024; // 10 MB
 
@@ -60,10 +60,7 @@ pub async fn upload_file(
                 );
             }
         } else if name == "file" {
-            let filename = field
-                .file_name()
-                .unwrap_or("upload")
-                .to_string();
+            let filename = field.file_name().unwrap_or("upload").to_string();
             let content_type = field
                 .content_type()
                 .unwrap_or("application/octet-stream")

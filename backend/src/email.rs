@@ -12,11 +12,9 @@ pub struct EmailClient {
 
 impl EmailClient {
     pub fn new(config: &Config) -> Self {
-        let mailer = if let (Some(host), Some(user), Some(pass)) = (
-            &config.smtp_host,
-            &config.smtp_user,
-            &config.smtp_pass,
-        ) {
+        let mailer = if let (Some(host), Some(user), Some(pass)) =
+            (&config.smtp_host, &config.smtp_user, &config.smtp_pass)
+        {
             let creds = Credentials::new(user.clone(), pass.clone());
             let transport = AsyncSmtpTransport::<Tokio1Executor>::relay(host)
                 .expect("Invalid SMTP host")
@@ -24,7 +22,7 @@ impl EmailClient {
                 .build();
             Some(transport)
         } else {
-            tracing::warn!("SMTP not configured — emails will be logged only");
+            tracing::warn!("SMTP not configured - emails will be logged only");
             None
         };
 
@@ -57,15 +55,19 @@ impl EmailClient {
             let email = Message::builder()
                 .from(self.from.parse()?)
                 .to(to.parse()?)
-                .subject("Verify your email — Upgrade")
+                .subject("Verify your email - Upgrade")
                 .header(ContentType::TEXT_PLAIN)
                 .body(body.clone())?;
 
             mailer.send(email).await?;
             tracing::info!(to, "Verification email sent");
         } else {
-            // Dev mode: log the link
-            tracing::info!(to, verify_url, "DEV — verification link (no SMTP configured)");
+            // Dev mode: log the link.
+            tracing::info!(
+                to,
+                verify_url,
+                "DEV - verification link (no SMTP configured)"
+            );
         }
 
         Ok(())

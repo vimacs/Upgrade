@@ -34,8 +34,7 @@ impl Config {
                 .unwrap_or_else(|_| "8080".into())
                 .parse()
                 .expect("Invalid BACKEND_PORT"),
-            base_url: env::var("BASE_URL")
-                .unwrap_or_else(|_| "http://localhost:8080".into()),
+            base_url: env::var("BASE_URL").unwrap_or_else(|_| "http://localhost:8080".into()),
             smtp_host: env::var("SMTP_HOST").ok(),
             smtp_user: env::var("SMTP_USER").ok(),
             smtp_pass: env::var("SMTP_PASS").ok(),
